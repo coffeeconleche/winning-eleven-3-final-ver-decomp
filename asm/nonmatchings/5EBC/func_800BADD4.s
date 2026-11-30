@@ -1,5 +1,5 @@
 /* Handwritten function */
-nonmatching func_800BADD4, 0x2C
+nonmatching func_800BADD4, 0x24
 
 glabel func_800BADD4
     /* AB5D4 800BADD4 0600A010 */  beqz       $a1, .L800BADF0
@@ -13,6 +13,6 @@ glabel func_800BADD4
   .L800BADF0:
     /* AB5F0 800BADF0 0800E003 */  jr         $ra
     /* AB5F4 800BADF4 00000000 */   nop
+endlabel func_800BADD4
     /* AB5F8 800BADF8 50730019 */  blez       $t0, D_800D7B3C
     /* AB5FC 800BADFC B35B4100 */   tltu      $v0, $at, 366 /* handwritten instruction */
-endlabel func_800BADD4

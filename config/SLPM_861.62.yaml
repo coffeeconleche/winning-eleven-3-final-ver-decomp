@@ -39,9 +39,9 @@ options:
   data_string_guesser_level: 2
 
 # Initial measured layout. File offsets include the 0x800-byte PS-X EXE header.
-# The final 0x540 bytes are zero load padding. Runtime startup clears BSS from
-# 0x800E6AC0 through 0x8011CE70, so the padding overlaps the beginning of the
-# range that is immediately cleared and is kept as a separate binary segment.
+# The final 0x540 bytes are zero load padding. Runtime startup clears words in
+# [0x800E6AC0, 0x8010CE70), which overlaps the padding. The padding is kept as
+# a separate binary segment.
 segments:
   - name: header
     type: header

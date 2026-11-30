@@ -1,0 +1,8 @@
+nonmatching func_800C5948, 0xC
+
+glabel func_800C5948
+    /* B6148 800C5948 A0000A24 */ .word 0x240A00A0
+    /* B614C 800C594C 08004001 */ .word 0x01400008
+    /* B6150 800C5950 AC000924 */ .word 0x240900AC
+endlabel func_800C5948
+    /* B6154 800C5954 00000000 */ .word 0x00000000

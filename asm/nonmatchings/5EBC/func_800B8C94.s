@@ -1,0 +1,9 @@
+nonmatching func_800B8C94, 0xC
+
+glabel func_800B8C94
+    /* A9494 800B8C94 0D80013C */ .word 0x3C01800D
+    /* A9498 800B8C98 0800E003 */ .word 0x03E00008
+    /* A949C 800B8C9C F83B24AC */ .word 0xAC243BF8
+
+
+endlabel func_800B8C94

@@ -1,4 +1,4 @@
-nonmatching func_800C1C88, 0x138
+nonmatching func_800C1C88, 0xA4
 
 glabel func_800C1C88
     /* B2488 800C1C88 0D80023C */  lui        $v0, %hi(D_800D55B0)
@@ -47,45 +47,4 @@ glabel func_800C1C88
   .L800C1D24:
     /* B2524 800C1D24 0800E003 */  jr         $ra
     /* B2528 800C1D28 00000000 */   nop
-    /* B252C 800C1D2C 0D80023C */  lui        $v0, %hi(D_800D558C)
-    /* B2530 800C1D30 8C55428C */  lw         $v0, %lo(D_800D558C)($v0)
-    /* B2534 800C1D34 40200400 */  sll        $a0, $a0, 1
-    /* B2538 800C1D38 21208200 */  addu       $a0, $a0, $v0
-    /* B253C 800C1D3C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* B2540 800C1D40 00008494 */  lhu        $a0, 0x0($a0)
-    /* B2544 800C1D44 0500A210 */  beq        $a1, $v0, .L800C1D5C
-    /* B2548 800C1D48 00000000 */   nop
-    /* B254C 800C1D4C 0D80023C */  lui        $v0, %hi(D_800D55B4)
-    /* B2550 800C1D50 B455428C */  lw         $v0, %lo(D_800D55B4)($v0)
-    /* B2554 800C1D54 58070308 */  j          .L800C1D60
-    /* B2558 800C1D58 04104400 */   sllv      $v0, $a0, $v0
-  .L800C1D5C:
-    /* B255C 800C1D5C 21108000 */  addu       $v0, $a0, $zero
-  .L800C1D60:
-    /* B2560 800C1D60 0800E003 */  jr         $ra
-    /* B2564 800C1D64 00000000 */   nop
-    /* B2568 800C1D68 0D80053C */  lui        $a1, %hi(D_800D559C)
-    /* B256C 800C1D6C 9C55A58C */  lw         $a1, %lo(D_800D559C)($a1)
-    /* B2570 800C1D70 F8FF033C */  lui        $v1, (0xFFF8FFFF >> 16)
-    /* B2574 800C1D74 0000A28C */  lw         $v0, 0x0($a1)
-    /* B2578 800C1D78 FFFF6334 */  ori        $v1, $v1, (0xFFF8FFFF & 0xFFFF)
-    /* B257C 800C1D7C 24104300 */  and        $v0, $v0, $v1
-    /* B2580 800C1D80 07008010 */  beqz       $a0, .L800C1DA0
-    /* B2584 800C1D84 0000A2AC */   sw        $v0, 0x0($a1)
-    /* B2588 800C1D88 0D80023C */  lui        $v0, %hi(D_800D559C)
-    /* B258C 800C1D8C 9C55428C */  lw         $v0, %lo(D_800D559C)($v0)
-    /* B2590 800C1D90 00000000 */  nop
-    /* B2594 800C1D94 0000438C */  lw         $v1, 0x0($v0)
-    /* B2598 800C1D98 6D070308 */  j          .L800C1DB4
-    /* B259C 800C1D9C 0300043C */   lui       $a0, (0x30000 >> 16)
-  .L800C1DA0:
-    /* B25A0 800C1DA0 0D80023C */  lui        $v0, %hi(D_800D559C)
-    /* B25A4 800C1DA4 9C55428C */  lw         $v0, %lo(D_800D559C)($v0)
-    /* B25A8 800C1DA8 00000000 */  nop
-    /* B25AC 800C1DAC 0000438C */  lw         $v1, 0x0($v0)
-    /* B25B0 800C1DB0 0500043C */  lui        $a0, (0x50000 >> 16)
-  .L800C1DB4:
-    /* B25B4 800C1DB4 25186400 */  or         $v1, $v1, $a0
-    /* B25B8 800C1DB8 0800E003 */  jr         $ra
-    /* B25BC 800C1DBC 000043AC */   sw        $v1, 0x0($v0)
 endlabel func_800C1C88

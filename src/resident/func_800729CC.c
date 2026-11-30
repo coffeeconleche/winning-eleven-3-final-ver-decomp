@@ -1,18 +1,18 @@
 #include "common.h"
 
-/* The four incoming words model unchanged call-site registers, not a
- * recovered original helper API. Record meaning, complete layout, and the
- * wrapper return contract remain provisional. */
-extern void func_80021F28(u32, u32, u32, u32);
+/* Native 21F28 replaces all argument registers before reading them; this
+ * wrapper and its callers have no input arguments. Record layout and the
+ * original return contract remain provisional; all mapped callers ignore it. */
+extern void func_80021F28(void);
 extern void func_8001BC30(u8 *);
 extern u8 D_800FFB30[];
 
-void func_800729CC(u32 first, u32 second, u32 third, u32 fourth)
+void func_800729CC(void)
 {
     u8 *record;
     s32 i;
 
-    func_80021F28(first, second, third, fourth);
+    func_80021F28();
     record = D_800FFB30;
     for (i = 0; i < 22; i++, record += 1000) {
         if (record[0] != 0) {

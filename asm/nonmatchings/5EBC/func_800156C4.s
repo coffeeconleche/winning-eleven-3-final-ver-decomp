@@ -1,6 +1,6 @@
-nonmatching func_800156C4
+nonmatching func_800156C4, 0xA8
 
-dlabel func_800156C4
+glabel func_800156C4
     /* 5EC4 800156C4 0E80023C */ .word 0x3C02800E
     /* 5EC8 800156C8 C06A4224 */ .word 0x24426AC0
     /* 5ECC 800156CC 1180033C */ .word 0x3C038011
@@ -43,9 +43,9 @@ dlabel func_800156C4
     /* 5F60 80015760 00000000 */ .word 0x00000000
     /* 5F64 80015764 E055000C */ .word 0x0C0055E0
     /* 5F68 80015768 00000000 */ .word 0x00000000
+endlabel func_800156C4
     /* 5F6C 8001576C 4D000000 */ .word 0x0000004D
     /* 5F70 80015770 00002000 */ .word 0x00200000 /* invalid instruction */
     /* 5F74 80015774 00002000 */ .word 0x00200000 /* invalid instruction */
     /* 5F78 80015778 00002000 */ .word 0x00200000 /* invalid instruction */
     /* 5F7C 8001577C 00002000 */ .word 0x00200000 /* invalid instruction */
-enddlabel func_800156C4

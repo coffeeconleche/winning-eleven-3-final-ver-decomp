@@ -18,7 +18,7 @@ extern void func_8005C2AC(u8 *, u8, u8, u8, u8);
 extern u32 func_800B1128(u32);
 extern s32 func_8001E694(u32, s32), func_8001E5A4(u32, s32);
 extern void func_8004840C(Resident4840CView *);
-extern u8 func_80052A68(u8 *, u8, u32);
+extern u8 func_80052A68(u8 *, u32, u32);
 extern u32 func_8003CEE4(u8 *, u32, u32, u32, u32);
 extern void func_8005BA30(u8 *, u32, u32);
 

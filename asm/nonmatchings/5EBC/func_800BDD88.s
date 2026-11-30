@@ -1,4 +1,4 @@
-nonmatching func_800BDD88, 0xAC
+nonmatching func_800BDD88, 0x9C
 
 glabel func_800BDD88
     /* AE588 800BDD88 E8FFBD27 */  addiu      $sp, $sp, -0x18
@@ -46,9 +46,4 @@ glabel func_800BDD88
     /* AE618 800BDE18 1000B08F */  lw         $s0, 0x10($sp)
     /* AE61C 800BDE1C 0800E003 */  jr         $ra
     /* AE620 800BDE20 1800BD27 */   addiu     $sp, $sp, 0x18
-    /* AE624 800BDE24 0F80023C */  lui        $v0, %hi(D_800E81BC)
-    /* AE628 800BDE28 BC814284 */  lh         $v0, %lo(D_800E81BC)($v0)
-    /* AE62C 800BDE2C 0800E003 */  jr         $ra
-    /* AE630 800BDE30 00000000 */   nop
 endlabel func_800BDD88
-    /* AE634 800BDE34 00000000 */  nop

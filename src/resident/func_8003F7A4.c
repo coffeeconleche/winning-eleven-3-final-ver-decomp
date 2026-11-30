@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 D_800FF748[];
-extern u8 func_80052A68(u8 *, u8, u32);
+extern u8 func_80052A68(u8 *, u32, u32);
 extern s32 func_8005CE30(u32);
 extern u32 func_8005B36C(s32, s32, s32, s32);
 

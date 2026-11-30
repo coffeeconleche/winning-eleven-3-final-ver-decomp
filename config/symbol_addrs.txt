@@ -1,1 +1,5 @@
-
+func_800C44A8 = 0x800C44A8; // type:func size:0x5F8
+func_800C4AA8 = 0x800C4AA8; // type:func size:0x8C
+func_800BD468 = 0x800BD468; // type:func size:0x360
+func_800BD7C8 = 0x800BD7C8; // type:func size:0x150
+func_800BD918 = 0x800BD918; // type:func size:0x360

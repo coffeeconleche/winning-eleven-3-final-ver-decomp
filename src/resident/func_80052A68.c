@@ -7,14 +7,17 @@ extern u32 func_8005CE30(u8);
 extern u32 func_8005CE14(u8);
 extern u32 func_8004968C(u8 *, s32, s32);
 
-/* Low-byte selector and unsigned word thresholds are measured ABI views.
+/* The native ABI accepts an index word and explicitly uses its low byte.
+ * Keep truncation here so callers forward the real complete word.
+ * Low-byte selector and unsigned word thresholds are measured ABI views.
  * Halfword differences fit s32, but their squares need unsigned operands;
  * products, their sum and threshold + 0x4000 wrap as 32-bit words. The six
  * real-value register bindings and two empty constraints below retain the
  * measured allocation and control/load chronology under GCC 2.7.2; they
  * are matching aids, not recovered historical source or new storage. */
-u8 func_80052A68(u8 *record, u8 index, u32 threshold)
+u8 func_80052A68(u8 *record, u32 indexWord, u32 threshold)
 {
+    u8 index = (u8)indexWord;
     u8 *reference = *(u8 **)0x1F8002F4;
     s32 referenceX = *(s16 *)(reference + 2);
     u8 *bank = D_800FF748;

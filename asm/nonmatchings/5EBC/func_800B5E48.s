@@ -1,4 +1,4 @@
-nonmatching func_800B5E48, 0xDC
+nonmatching func_800B5E48, 0xC8
 
 glabel func_800B5E48
     /* A6648 800B5E48 21488000 */  addu       $t1, $a0, $zero
@@ -55,10 +55,6 @@ glabel func_800B5E48
   jlabel .L800B5F08
     /* A6708 800B5F08 0800E003 */  jr         $ra
     /* A670C 800B5F0C 00000000 */   nop
+endlabel func_800B5E48
     /* A6710 800B5F10 00000000 */  nop
     /* A6714 800B5F14 00000000 */  nop
-    /* A6718 800B5F18 0F80013C */  lui        $at, %hi(D_800EF8A8)
-    /* A671C 800B5F1C 0800E003 */  jr         $ra
-    /* A6720 800B5F20 A8F824AC */   sw        $a0, %lo(D_800EF8A8)($at)
-endlabel func_800B5E48
-    /* A6724 800B5F24 00000000 */  nop

@@ -22,6 +22,55 @@ class JumpTableTests(unittest.TestCase):
         f"    /* entry {i} */ .word .L8018E6{i:02X}\n" for i in range(5)
     ) + "    /* padding */ .word 0x00000000\nenddlabel jtbl_80188F94\nafter\n"
 
+    def test_shared_interior_label_preserves_adjacent_table(self):
+        original = (Path(__file__).resolve().parents[2] /
+                    "asm/overlays/select/data/0.rodata.s").read_text(encoding="utf-8")
+        table = "$L_func_801B70C4_table:\n" + "".join(
+            f".word $L_func_801B70C4_{index}\n" for index in range(72))
+        result = relocate_jump_table(original, "func_801B70C4", table)
+        self.assertIn("dlabel D_8018B1F0\n.word $L_func_801B70C4_61\n", result)
+        self.assertEqual(result.count(".word $L_func_801B70C4_"), 72)
+        next_table = "dlabel jtbl_8018B21C"
+        self.assertEqual(result[result.index(next_table):],
+                         original[original.index(next_table):])
+
+    def test_shared_interior_label_rejects_bad_boundaries(self):
+        original = (Path(__file__).resolve().parents[2] /
+                    "asm/overlays/select/data/0.rodata.s").read_text(encoding="utf-8")
+        table = "$L_func_801B70C4_table:\n" + "".join(
+            f".word $L_func_801B70C4_{index}\n" for index in range(72))
+        bad_originals = (
+            original.replace("dlabel D_8018B1F0\n", "dlabel missing\n", 1),
+            original.replace("8018B1F0 00771B80", "8018B1F4 00771B80", 1),
+            original.replace("nonmatching D_8018B1F0\n", ".align 3\nnonmatching D_8018B1F0\n", 1),
+            original.replace("8018B218 98771B80 */ .word", "8018B218 98771B80 */ .short", 1),
+        )
+        for broken in bad_originals:
+            with self.subTest(broken=broken[:100]), self.assertRaises(BuildError):
+                relocate_jump_table(broken, "func_801B70C4", table)
+        with self.assertRaises(BuildError):
+            relocate_jump_table(original, "func_801B70C4", table + ".word $L_extra\n")
+
+    def test_shared_interior_label_cannot_be_owned_twice(self):
+        original = (Path(__file__).resolve().parents[2] /
+                    "asm/overlays/select/data/0.rodata.s").read_text(encoding="utf-8")
+        first = ".section .rodata\n$L0:\n" + "".join(
+            f".word $L{index + 1}\n" for index in range(72)) + ".text\nnop\n"
+        second = ".section .rodata\n$L0:\n" + "".join(
+            f".word $L{index + 1}\n" for index in range(11)) + ".text\nnop\n"
+        with patch.dict(PER_FUNC_JUMP_TABLES, {"func_conflict": ("D_8018B1F0", 11)}):
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                rodata, text = root / "rodata.s", root / "func_801B70C4.s"
+                one, two = root / "one.s", root / "two.s"
+                rodata.write_text(original, encoding="utf-8")
+                text.write_text("nop\n", encoding="utf-8")
+                one.write_text(first, encoding="utf-8")
+                two.write_text(second, encoding="utf-8")
+                with self.assertRaisesRegex(BuildError, "already claimed"):
+                    write_aggregate({"rodata": rodata, "text": text}, root / "out.s",
+                                    {"func_801B70C4": one, "func_conflict": two})
+
     def parse(self, text, function=None):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "compiler.s"
@@ -52,6 +101,32 @@ class JumpTableTests(unittest.TestCase):
         code, table = self.parse(".text\njr $ra\nnop\n", "func_other")
         self.assertIsNone(table)
         self.assertIn("jr $ra\nnop", code)
+
+    def test_compiled_function_keeps_original_post_function_instructions(self):
+        function = "func_80100000"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rodata = root / "rodata.s"
+            original = root / (function + ".s")
+            compiled = root / "compiled.s"
+            aggregate = root / "aggregate.s"
+            rodata.write_text("", encoding="utf-8")
+            original.write_text(
+                f"nonmatching {function}, 4\nglabel {function}\n"
+                f"original_instruction\nendlabel {function}\n"
+                "/* original following instruction */ nop\n", encoding="utf-8"
+            )
+            compiled.write_text(".text\ncompiled_instruction\n", encoding="utf-8")
+            config = {"rodata": rodata, "text": original}
+            write_aggregate(config, aggregate, {function: compiled})
+            result = aggregate.read_text(encoding="utf-8")
+            self.assertIn("compiled_instruction", result)
+            self.assertNotIn("original_instruction", result)
+            self.assertIn("/* original following instruction */ nop", result)
+            write_aggregate(config, aggregate, {})
+            result = aggregate.read_text(encoding="utf-8")
+            self.assertIn("original_instruction", result)
+            self.assertIn("/* original following instruction */ nop", result)
 
     def test_missing_duplicate_and_undeclared_tables_fail(self):
         section = ".section .rodata\n" + self.table + ".text\n"

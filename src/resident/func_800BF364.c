@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_800BEC88(s32, s16, s16, u16, u16, u16);
+extern s32 func_800BEC88(u32, s32, s32, u32, u32, u32);
 
 /* The caller explicitly supplies six words; slot four is ignored here. */
 s32 func_800BF364(s16 first, s16 second, u16 third, u16 unused,
@@ -24,5 +24,5 @@ s32 func_800BF364(s16 first, s16 second, u16 third, u16 unused,
         pan = 127 - ((s32)left * 64) / right;
         volume = right_word;
     }
-    return func_800BEC88(0x21, first, second, third, volume, pan);
+    return func_800BEC88(0x21, first, second, third, (u16)volume, pan);
 }

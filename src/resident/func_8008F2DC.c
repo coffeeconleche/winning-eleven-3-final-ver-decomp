@@ -8,9 +8,9 @@ extern s16 scratchF2 __asm__("0x1F8000F2");
 extern s16 scratchF4 __asm__("0x1F8000F4");
 extern u8 *scratch2F4 __asm__("0x1F8002F4");
 extern u32 D_8010C328[];
-/* Raw call-site view: this caller explicitly prepares a1=6, although the
- * recovered helper consumes only a0. This is not a second semantic formal. */
-extern void func_800956C0();
+/* The native call explicitly supplies a1=6. The helper retains this unused
+ * second word in its shared C interface; its historical meaning is unknown. */
+extern void func_800956C0(u8 *, s32);
 extern u32 func_8005B36C(s32,s32,s32,s32);
 extern void func_8005C2AC(u8 *,u8,u8,u8,u8);
 extern void func_8005BA30(u8 *,u32,u32);

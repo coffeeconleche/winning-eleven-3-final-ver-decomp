@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build as resident
@@ -51,6 +52,34 @@ class ResidentAggregateTests(unittest.TestCase):
         self.assertIn(".set noat\n.set noreorder\n.section .text", text)
         self.assertEqual(text.count("glabel func_80010100"), 1)
         self.assertLess(text.index("func_80010000:"), text.index("glabel func_80010100"))
+
+    def test_gas27_slot_splits_text_without_discarding_neighbor(self):
+        self.function("func_80010000", "glabel func_80010000\noriginal before\n")
+        self.function("func_800B7DF4",
+                      "glabel func_800B7DF4\noriginal target\n"
+                      "endlabel func_800B7DF4\n")
+        self.function("func_800B80BC",
+                      "glabel func_800B80BC\noriginal after\nendlabel func_800B80BC\n")
+        target = self.root / "gas27.s"
+        target.write_text("compiler object is assembled separately\n")
+        following = self.root / "following.s"
+        following.write_text(".text\nfunc_800B80BC:\ncompiled after\n")
+        text = resident.write_text_aggregate(
+            {"func_800B7DF4": target, "func_800B80BC": following}).read_text()
+        self.assertIn("original before", text)
+        self.assertNotIn("original target", text)
+        self.assertIn('.section .text.after.func_800B7DF4,"ax"', text)
+        self.assertIn("func_800B80BC:\ncompiled after", text)
+        self.assertLess(text.index("original before"), text.index('.section .text.after.func_800B7DF4,"ax"'))
+        self.assertLess(text.index('.section .text.after.func_800B7DF4,"ax"'), text.index("func_800B80BC:"))
+        self.assertNotIn(".section .text\n", text.split('.section .text.after.func_800B7DF4,"ax"', 1)[1])
+
+    def test_gas27_slot_rejects_unexpected_trailing_data(self):
+        self.function("func_800B7DF4",
+                      "glabel func_800B7DF4\nendlabel func_800B7DF4\n"
+                      "/* A88BC 800B80BC 00000000 */ nop\n")
+        with self.assertRaisesRegex(resident.BuildError, "unexpected original trailing contents"):
+            resident.write_text_aggregate({"func_800B7DF4": self.root / "gas27.s"})
 
     def test_unknown_c_slot_fails_before_writing_aggregate(self):
         self.function("func_80010000", "glabel func_80010000\njr $ra\nnop\n")
@@ -156,6 +185,34 @@ class ResidentAggregateTests(unittest.TestCase):
                          for name in ("func_80010000", "func_80010100")}):
             with self.assertRaisesRegex(resident.BuildError, "already claimed"):
                 resident.write_text_aggregate(compiled)
+
+    def test_gas27_raw_compiler_output_is_resident_only(self):
+        source_dir = self.root / "sources"
+        source_dir.mkdir()
+        (source_dir / "func_800B7DF4.c").write_text("void func_800B7DF4(void) {}\n")
+        psyq = self.root / "psyq"
+        psyq.mkdir()
+
+        def fake_compile(_cc1, _dosbox, _input, output, _flags):
+            output.write_text("compiler output\n")
+
+        with patch.object(build_overlay, "ROOT", self.root), \
+                patch.object(build_overlay, "find_existing", return_value=self.root / "tool"), \
+                patch.object(build_overlay, "run"), \
+                patch.object(build_overlay, "compile_dos", side_effect=fake_compile), \
+                patch.object(build_overlay.subprocess, "run") as maspsx:
+            result = build_overlay.compile_c_sources(
+                "RESIDENT", self.output, psyq, None, source_dir=source_dir)
+            self.assertEqual(result["func_800B7DF4"].suffix, ".s")
+            self.assertEqual(result["func_800B7DF4"].read_text(), "compiler output\n")
+            maspsx.assert_not_called()
+
+            maspsx.return_value = SimpleNamespace(returncode=0, stdout="translated\n", stderr="")
+            result = build_overlay.compile_c_sources(
+                "SELECT", self.output, psyq, None, source_dir=source_dir)
+            self.assertTrue(result["func_800B7DF4"].name.endswith(".maspsx.s"))
+            self.assertEqual(result["func_800B7DF4"].read_text(), "translated\n")
+            maspsx.assert_called_once()
 
     def test_empty_resident_source_directory_does_not_require_sdk(self):
         legacy = self.root / "src/overlays/resident"

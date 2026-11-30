@@ -1,4 +1,4 @@
-nonmatching func_800BF450, 0x3C
+nonmatching func_800BF450, 0x34
 
 glabel func_800BF450
     /* AFC50 800BF450 E8FFBD27 */  addiu      $sp, $sp, -0x18
@@ -14,9 +14,4 @@ glabel func_800BF450
     /* AFC78 800BF478 1800BD27 */  addiu      $sp, $sp, 0x18
     /* AFC7C 800BF47C 0800E003 */  jr         $ra
     /* AFC80 800BF480 00000000 */   nop
-    /* AFC84 800BF484 0800E003 */  jr         $ra
-    /* AFC88 800BF488 00000000 */   nop
 endlabel func_800BF450
-    /* AFC8C 800BF48C 00000000 */  nop
-    /* AFC90 800BF490 00000000 */  nop
-    /* AFC94 800BF494 00000000 */  nop

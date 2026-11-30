@@ -81,6 +81,8 @@ nonmatching D_800E6ABA
 dlabel D_800E6ABA
     /* D72BA 800E6ABA */ .short 0x0000
 enddlabel D_800E6ABA
+.globl D_800E6ABB
+.set D_800E6ABB, D_800E6ABA + 1
 
 nonmatching D_800E6ABC
 

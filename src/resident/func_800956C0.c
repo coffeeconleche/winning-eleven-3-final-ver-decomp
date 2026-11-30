@@ -5,9 +5,12 @@
 extern u32 func_8005B36C(s32 first, s32 second, s32 third, s32 fourth);
 extern u32 func_8005B7CC(u32 first, u32 second, u32 third);
 
-/* Only these field accesses are established. Known callers also set a1, but
- * this function never consumes it or returns a result used by those callers. */
-void func_800956C0(u8 *record)
+/* All four known native call sites explicitly supply a second word: 6, or
+ * 21 minus a byte-valued attribute divided by 10. Retain that unused formal
+ * so the recovered caller and callee views share a defined C interface.
+ * Only record is consumed; the second argument's historical meaning is
+ * unknown, and no result is used by the known callers. */
+void func_800956C0(u8 *record, s32 unusedThreshold)
 {
     if (record[0x38D] == *(u8 *)0x1F8002A9) {
         record[0x3AB] = record[0x3AA];

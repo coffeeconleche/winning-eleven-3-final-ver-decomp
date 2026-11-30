@@ -10,7 +10,9 @@ extern void func_8005C2AC(u8 *, u8, u8, u8, u8);
 #define SQUARE(v) ((u32)((long long)(v) * (v)))
 #define SUM(x, z) (SQUARE(x) + SQUARE(z))
 
-s32 func_8003D274(u8 *origin, u32 checkHeight)
+/* All 12 retail call sites supply this third compatibility word.
+ * Its original purpose is unknown; the native callee does not read it. */
+s32 func_8003D274(u8 *origin, u32 checkHeight, u32 compatibility)
 {
     u8 *base = D_800FF748;
     register u8 *scratch __asm__("$16") = (u8 *)0x1F800000;

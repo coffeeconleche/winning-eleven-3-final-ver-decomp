@@ -1,4 +1,4 @@
-nonmatching func_800B6D78, 0xFC
+nonmatching func_800B6D78, 0x84
 
 glabel func_800B6D78
     /* A7578 800B6D78 E8FFBD27 */  addiu      $sp, $sp, -0x18
@@ -37,38 +37,4 @@ glabel func_800B6D78
     /* A75F0 800B6DF0 1000B08F */  lw         $s0, 0x10($sp)
     /* A75F4 800B6DF4 0800E003 */  jr         $ra
     /* A75F8 800B6DF8 1800BD27 */   addiu     $sp, $sp, 0x18
-  alabel D_800B6DFC
-    /* A75FC 800B6DFC E8FFBD27 */  addiu      $sp, $sp, -0x18
-    /* A7600 800B6E00 1000BFAF */  sw         $ra, 0x10($sp)
-    /* A7604 800B6E04 00F0043C */  lui        $a0, (0xF0000003 >> 16)
-    /* A7608 800B6E08 03008434 */  ori        $a0, $a0, (0xF0000003 & 0xFFFF)
-    /* A760C 800B6E0C 9EDB020C */  jal        func_800B6E78
-    /* A7610 800B6E10 20000524 */   addiu     $a1, $zero, 0x20
-    /* A7614 800B6E14 1000BF8F */  lw         $ra, 0x10($sp)
-    /* A7618 800B6E18 1800BD27 */  addiu      $sp, $sp, 0x18
-    /* A761C 800B6E1C 0800E003 */  jr         $ra
-    /* A7620 800B6E20 00000000 */   nop
-  alabel D_800B6E24
-    /* A7624 800B6E24 E8FFBD27 */  addiu      $sp, $sp, -0x18
-    /* A7628 800B6E28 1000BFAF */  sw         $ra, 0x10($sp)
-    /* A762C 800B6E2C 00F0043C */  lui        $a0, (0xF0000003 >> 16)
-    /* A7630 800B6E30 03008434 */  ori        $a0, $a0, (0xF0000003 & 0xFFFF)
-    /* A7634 800B6E34 9EDB020C */  jal        func_800B6E78
-    /* A7638 800B6E38 40000524 */   addiu     $a1, $zero, 0x40
-    /* A763C 800B6E3C 1000BF8F */  lw         $ra, 0x10($sp)
-    /* A7640 800B6E40 1800BD27 */  addiu      $sp, $sp, 0x18
-    /* A7644 800B6E44 0800E003 */  jr         $ra
-    /* A7648 800B6E48 00000000 */   nop
-  alabel D_800B6E4C
-    /* A764C 800B6E4C E8FFBD27 */  addiu      $sp, $sp, -0x18
-    /* A7650 800B6E50 1000BFAF */  sw         $ra, 0x10($sp)
-    /* A7654 800B6E54 00F0043C */  lui        $a0, (0xF0000003 >> 16)
-    /* A7658 800B6E58 03008434 */  ori        $a0, $a0, (0xF0000003 & 0xFFFF)
-    /* A765C 800B6E5C 9EDB020C */  jal        func_800B6E78
-    /* A7660 800B6E60 40000524 */   addiu     $a1, $zero, 0x40
-    /* A7664 800B6E64 1000BF8F */  lw         $ra, 0x10($sp)
-    /* A7668 800B6E68 1800BD27 */  addiu      $sp, $sp, 0x18
-    /* A766C 800B6E6C 0800E003 */  jr         $ra
-    /* A7670 800B6E70 00000000 */   nop
 endlabel func_800B6D78
-    /* A7674 800B6E74 00000000 */  nop

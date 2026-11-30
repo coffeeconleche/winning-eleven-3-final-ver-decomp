@@ -1,5 +1,5 @@
 /* Handwritten function */
-nonmatching func_800B5C78, 0xDC
+nonmatching func_800B5C78, 0xAC
 
 glabel func_800B5C78
     /* A6478 800B5C78 0E80013C */  lui        $at, %hi(D_800E71B8)
@@ -48,6 +48,7 @@ glabel func_800B5C78
     /* A6518 800B5D18 00000000 */  nop
     /* A651C 800B5D1C 0800E003 */  jr         $ra
     /* A6520 800B5D20 00000000 */   nop
+endlabel func_800B5C78
   alabel D_800B5D24
     /* A6524 800B5D24 040041AF */  sw         $at, 0x4($k0) /* handwritten instruction */
     /* A6528 800B5D28 080042AF */  sw         $v0, 0x8($k0) /* handwritten instruction */
@@ -62,6 +63,5 @@ glabel func_800B5C78
     /* A6548 800B5D48 0C0043AF */  sw         $v1, 0xC($k0) /* handwritten instruction */
     /* A654C 800B5D4C 00700340 */  mfc0       $v1, $14 /* handwritten instruction */
     /* A6550 800B5D50 7C005FAF */  sw         $ra, 0x7C($k0) /* handwritten instruction */
-endlabel func_800B5C78
   alabel D_800B5D54
     /* A6554 800B5D54 00000000 */  nop
