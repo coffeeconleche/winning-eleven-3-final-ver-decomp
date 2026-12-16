@@ -14,6 +14,12 @@ The measured SHA-256 of the tested DOS compiler is
 `6801fea8e7618f75b182306ce461ed89b4571383131f2b5a9652687b24917e87`.
 The compiler itself is not distributed. Supply legally obtained local tools.
 
+Assembler dialect selection is also per function. The opt-in
+[`gas27-integer-pseudos` profile](LEGACY_GAS27_PROFILE.md) supplies scoped,
+source-derived GNU 2.7 DIV/REM and MIPS1 MOVE behavior before GNU assembly.
+Unlisted functions retain their existing ASPSX translation. This does not
+establish historical toolchain provenance or permit instruction patching.
+
 ### Reviewed resident additions: 800818DC, 800AA7EC and 800188B4
 
 All three use `gcc272-dos -quiet -O2 -G0`. Their instruction spans are
@@ -2630,6 +2636,75 @@ coordinate/decimal/address identities; it is not an emulator or a substitute
 for binary proof. Original assembly, data, boundaries and helpers are unchanged;
 all rejected candidates and compiler logs remain ignored local evidence.
 
+### Eighteen large resident functions (2026-10-18)
+
+This run adds 18 exact resident C functions, totaling 19,384 code bytes /
+4,846 instruction words. Each row covers the complete original function body;
+frame sizes arise from real locals, saved registers and outgoing arguments.
+
+| Function | Code bytes | Frame bytes | Additional flags |
+|---|---:|---:|---|
+| `func_80015780` | 1,048 | 32 | none |
+| `func_8003A4A8` | 1,080 | 64 | none |
+| `func_8003ACA8` | 1,048 | 64 | none |
+| `func_8003BC84` | 1,124 | 72 | none |
+| `func_80042BE0` | 1,080 | 40 | none |
+| `func_80045064` | 1,184 | 32 | none |
+| `func_80047F6C` | 1,184 | 48 | none |
+| `func_8005E104` | 1,036 | 40 | none |
+| `func_80068A38` | 1,004 | 72 | `-fno-strength-reduce` |
+| `func_80076E7C` | 1,012 | 32 | none |
+| `func_80079D5C` | 1,016 | 40 | `-fno-strength-reduce` |
+| `func_8007A328` | 1,100 | 40 | `-fno-strength-reduce` |
+| `func_80085C68` | 1,140 | 40 | none |
+| `func_80089D00` | 1,092 | 56 | `-fno-strength-reduce` |
+| `func_8008B924` | 1,020 | 64 | none |
+| `func_8008F2DC` | 1,112 | 40 | none |
+| `func_80093C68` | 1,028 | 40 | none |
+| `func_800AED64` | 1,076 | 40 | `-mno-split-addresses` |
+
+All use `gcc272-dos -quiet -O2 -G0` except `func_800AED64`, which uses
+`gcc281 -quiet -O2 -G0 -mno-split-addresses`. Per-function flags are measured
+exceptions, not changes to the global defaults. `func_8008B924` and
+`func_80089D00` require no source-level matching aids.
+
+Three functions generate their owned switch tables as well as their code:
+`func_80085C68` owns the 33 words at `jtbl_80013874`, `func_8005E104` owns
+the 28 words at `jtbl_80012268`, and `func_8008F2DC` owns the 17 words at
+`jtbl_80013EA4`. All 78 generated table words match the original and retail
+bytes. There is no replacement handwritten table or new data/BSS storage.
+
+Review removes redundant bindings, qualified reads and empty-assembly operand
+channels cumulatively, then replays removals on the final sources. In
+`func_800AED64`, this leaves nine bindings, eight single-input captures and
+two measured bare scheduling fences; those fences emit no instructions and
+are not memory barriers. `func_80047F6C` uses unbounded native byte addressing
+instead of an unsupported two-element scratch-array declaration. Other
+retained aids likewise represent measured compiler allocation or ordering,
+not claims about historical declarations or hardware volatility.
+
+Helper inputs and return widths were checked against complete available
+bodies and callers; incidental argument-register residues are not invented
+formal parameters. The unavailable runtime-module body at `func_80189B24`,
+called by `func_8007A328`, remains an explicit unresolved API boundary.
+Some native call-site views retain physical register setup without asserting
+an extra semantic argument, notably the `func_800956C0` call in
+`func_8008F2DC`. Original index domains, native narrowing, pointer mapping,
+aliasing and alignment remain prerequisites. No new guard, dummy argument,
+frame padding, emitted instruction assembly or opcode patch is introduced.
+These matches are not portable host APIs or runtime gameplay verification.
+
+The integrating checkout freshly compiles all resident C in three successive
+cohorts of 531, 537 and 543 functions. Annotated original, assembled original,
+relocated C, retail slices and linked resident bytes agree for every new
+function, including generated tables. Assembly-only and restored-C builds
+also match; restoration uses the validated baseline compilation cache and
+is not claimed as another fresh full-C compilation. The complete executable
+remains 882,688 bytes with SHA-1
+`7e480656a295dced6ec187286773ab897651e995`. All five overlays, all 26 tests
+and the full 543-substitution resident audit pass. Final hashes, failed
+attempts, component controls and worker handoffs remain ignored local evidence.
+
 ### Four independently reviewed resident matches (2026-10-18)
 
 Four complete functions add 1,940 bytes / 485 instruction words. All use
@@ -2700,6 +2775,142 @@ and all 530 resident substitution audits pass. The complete image remains
 882,688 bytes with SHA-1 `7e480656a295dced6ec187286773ab897651e995`.
 Original assembly, tables, symbols and boundaries are unchanged; all failed
 controls and independent review evidence remain ignored local files.
+
+### Eighteen additional large resident matches (2026-10-18)
+
+These complete functions add 21,712 code bytes / 5,428 instruction words,
+plus 492 bytes in ten owned jump tables. All use `gcc272-dos -quiet -O2 -G0`
+and normal maspsx translation. The extra flags below apply only to the
+named functions; a dash means the default three flags.
+
+| Function | Code bytes | Natural frame bytes | Extra flag |
+|---|---:|---:|---|
+| `func_8008C618` | 1,184 | 48 | `-fno-cse-skip-blocks` |
+| `func_8004DA18` | 1,252 | 32 | — |
+| `func_8003B430` | 1,148 | 64 | — |
+| `func_8007C264` | 1,152 | 72 | `-fno-strength-reduce` |
+| `func_80031268` | 1,220 | 40 | — |
+| `func_800367E8` | 1,144 | 48 | — |
+| `func_8006B904` | 1,248 | 40 | — |
+| `func_800A484C` | 1,252 | 56 | `-fno-strength-reduce` |
+| `func_8003EA64` | 1,328 | 40 | — |
+| `func_800842A4` | 1,196 | 40 | — |
+| `func_8005EB48` | 1,100 | 40 | — |
+| `func_8007D7E0` | 1,252 | 72 | — |
+| `func_80026D14` | 1,068 | 40 | — |
+| `func_80075C3C` | 1,352 | 32 | — |
+| `func_8009FFB0` | 1,100 | 48 | — |
+| `func_800691A8` | 1,208 | 40 | — |
+| `func_800A1484` | 1,104 | 72 | `-fno-strength-reduce` |
+| `func_800A18D4` | 1,404 | 64 | `-fno-strength-reduce` |
+
+Independent parent review removes redundant constraints cumulatively and
+then tests each retained aid and their combined removal on the final source.
+`func_8003EA64` needs no source aids. The other functions retain measured
+value bindings, empty allocation/ordering constraints or qualified native
+reloads. These emit no hand-written instructions. `func_8003B430` drops two
+unnecessary constraint channels and an unnecessary iteration binding.
+No dummy arguments, padding arrays, opcode edits or new data/BSS are used.
+Real address-taken outputs and native stack objects remain where required;
+compiler-allocated unused stack space is not represented by invented C storage.
+
+Helper inputs, narrowing and consumed results were reviewed against complete
+available bodies and mapped callers. Unsigned low-word arithmetic preserves
+native wraparound before signed comparisons; negative random-helper results
+and full signed-halfword magnitudes are not silently restricted. The
+runtime pointer table at `0x80188F78` used by `func_80075C3C` remains an
+unresolved bank-ownership boundary. Native helper fallback residue, including
+the no-eligible-record path in `func_800658D0` called by `func_800A18D4`,
+does not establish a portable return contract. Original formal types,
+record meanings, native mapping/alignment and indirect callers remain
+provisional. These are matching native implementations, not host APIs or
+runtime gameplay verification.
+
+Three successive integration cohorts freshly compile all 554, 560 and 567
+resident C functions. Each new function and its owned tables agree across
+annotated original, assembled original, relocated C, retail slices and the
+linked resident image. Assembly-only and restored-C builds also match;
+restoration uses the validated baseline cache, not a second fresh full-C
+compilation. All five overlays, all 26 tests and all 567 resident substitution
+audits pass. The full image remains 882,688 bytes with SHA-1
+`7e480656a295dced6ec187286773ab897651e995`. Original assembly, tables,
+symbols and boundaries are unchanged. Failed attempts, source hashes,
+component controls and handoffs remain ignored local evidence.
+
+### Independently reviewed medium predicate `func_8005575C` (2026-10-18)
+
+This separate match recovers 536 bytes with `gcc272-dos -quiet -O2 -G0`
+and a natural 32-byte frame. Parent review removes an unnecessary first
+empty barrier; the remaining bare fence is measured necessary (its removal
+changes three instruction words). The public-baseline checkout freshly
+compiles all 531 resident C functions. Independent five-view comparison,
+assembly-only/restored-C builds, all five overlays, all 26 tests and all 531
+resident substitution audits pass with the same retail image hash. This
+medium function is not counted among the eighteen large matches above.
+
+### Eighteen further large resident matches (2026-10-18)
+
+This run adds 25,268 code bytes / 6,317 instruction words, plus 1,028 bytes
+of owned jump tables. All eighteen use `gcc272-dos -quiet -O2 -G0` and
+normal maspsx translation. Only `func_80090EE0` additionally needs the
+independently measured `-fno-cse-skip-blocks` flag.
+
+| Function | Code bytes | Natural frame bytes |
+|---|---:|---:|
+| `func_80069B28` | 1,192 | 32 |
+| `func_80087D64` | 1,192 | 72 |
+| `func_80089438` | 1,176 | 48 |
+| `func_800854F4` | 1,228 | 80 |
+| `func_8002B5A4` | 1,352 | 48 |
+| `func_800479B8` | 1,460 | 48 |
+| `func_8004BAA4` | 1,548 | 32 |
+| `func_8008CDEC` | 1,388 | 48 |
+| `func_800512B8` | 1,368 | 32 |
+| `func_800930E0` | 1,380 | 48 |
+| `func_8001FA1C` | 1,376 | 64 |
+| `func_8004E6D4` | 1,620 | 0 |
+| `func_8002BC78` | 1,420 | 32 |
+| `func_80033EEC` | 1,412 | 32 |
+| `func_8009ADD4` | 1,432 | 64 |
+| `func_8008FDB8` | 1,464 | 56 |
+| `func_8008F734` | 1,668 | 40 |
+| `func_80090EE0` | 1,592 | 48 |
+
+Parent review removes redundant matching aids cumulatively, then independently
+tests each retained binding, empty allocation/ordering constraint, qualified
+reload or same-address native view on the final source. Composite constraint
+channels and register-binding components are also checked separately.
+Combined source-aid and flag-removal controls remain local evidence. These
+constraints use initialized, consumed values; they do not supply hand-written
+instructions, dummy helper arguments, fabricated stack storage or new data/BSS.
+
+Actual helper inputs and consumed results were reviewed against available
+assembly and mapped callers. Unsigned low-word arithmetic preserves native
+wraparound, full signed-halfword magnitudes and negative random-helper results.
+In particular, `func_800B1128` returns a full native word rather than an
+invented narrow result. The two divisions in `func_80090EE0` retain their
+separate truncations and its fifth incoming argument is consumed as a byte.
+Opaque helper dependencies on native saved registers remain explicit native-only
+boundaries: `func_800573EC` in `func_80087D64`, `func_8002A83C` in
+`func_80033EEC`, and `func_8002C28C` in `func_8002BC78`. No extra formal input
+or uninitialized caller variable is invented to describe them. Record meanings,
+historical types, indirect callers and native mapping/alignment remain
+provisional; byte matching does not establish a portable host API or gameplay
+verification. The packet/pool setup in `func_8009ADD4` is not identified as
+networking functionality.
+
+Three successive cohorts freshly compile all 573, 579 and 585 resident C
+functions. Each new function and its owned tables agrees across annotated
+original, assembled original, relocated C, retail slices and the linked
+resident image. Table ownership excludes adjacent padding. Assembly-only and
+restored-C builds also match; restoration uses the validated baseline cache,
+not a second fresh full-C compilation. All five overlays, all 26 tests and
+all 585 resident substitution audits pass. The full image remains 882,688
+bytes with SHA-1 `7e480656a295dced6ec187286773ab897651e995`.
+Original assembly, tables, symbols, boundaries and compiler defaults are
+unchanged. Failed targets, every failed control, frozen source hashes and
+review receipts remain ignored local evidence. This run is integrated locally
+without publishing the large-function commits.
 
 ## Wrapper checks
 

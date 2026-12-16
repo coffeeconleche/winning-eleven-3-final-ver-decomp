@@ -61,7 +61,11 @@ For one table, declare `(symbol, count)`. For multiple independent tables,
 declare `((first_symbol, first_count), (second_symbol, second_count), ...)`
 in compiler-emission order. Each simple word-address table keeps its own
 proved original slot; do not merge adjacent tables into one ownership range.
-Each generated table must occupy a separate `.rodata`/`.text` block.
+Each generated table must have its own label, entry count and owned slot.
+The compiler may emit separate `.rodata`/`.text` blocks or place independent
+labelled tables in one readonly block. A shared block must contain exactly the
+declared tables in emission order, with their declared word counts and no
+unowned data; grouping does not merge their ownership ranges.
 Missing or duplicate ownership, incorrect table/entry counts, reused slots
 across functions, and unsupported layouts fail closed.
 Do not patch instructions, case addresses, original assembly, or expected hashes

@@ -4,37 +4,38 @@ Matching decompilation and native-port research for the Japanese PlayStation
 release **World Soccer Jikkyou Winning Eleven 3 Final Ver.**, revision 1
 (`SLPM_861.62`).
 
-The first goal is a byte-identical reconstruction of the retail executable and
-its runtime-loaded modules. The later native-PC target will compile recovered
-game logic for the host while replacing PlayStation hardware and PsyQ services.
-It will remain separate from the matching target so PC changes cannot silently
-break the reference build.
+The matching build reconstructs the retail boot executable and all five
+confirmed runtime overlays byte for byte. The recovered source provides a
+reference for native-port work.
 
 ## Status
 
-- Disc layout inspected and the boot executable identified.
-- Initial resident section boundaries and overlay candidates documented.
-- Reproducible extraction from a locally supplied ZIP/CUE/BIN disc dump is
-  available.
-- Matching assembly baseline: **established** (1,273 resident functions).
-- Confirmed matching overlays: **5** (412 functions, 414,610 exact bytes).
-- Decompiled and matching C: **901 functions** (371 overlay, 530 resident).
-- Resident frame loop, controller boundary and match dispatchers: **mapped**.
-- Native PC target: **not started**.
+All **1,778 routines** in the verified inventory have matching source.
+Some routines use scoped PlayStation-specific assembly for hardware operations
+and calling conventions.
+
+| Module | Matching routines |
+|---|---:|
+| Resident boot executable | 1,366 |
+| SELECT | 366 |
+| ENTER | 31 |
+| SELFORM | 13 |
+| UNIFORM | 1 |
+| SELSND | 1 |
+| **Total** | **1,778** |
+
+Four small resident ranges remain in their original assembly slots and occupy
+28 bytes in total. Their addresses are `0x800AD570`, `0x800B2F78`,
+`0x800B5BC8`, and `0x800BF484`. The verified inventory covers the boot
+executable and the five confirmed overlays.
 
 ## Decompilation progress
 
-![Decompilation treemap: known function inventory and confirmed overlay detail](docs/images/decompilation-progress.png)
+![Instruction-weighted map of the 1,778 matching routines and four retained assembly ranges](docs/images/decompilation-progress.png)
 
-Treemap snapshot: `58fecd1` (2026-10-18; 901 matching C functions).
-
-Green tiles represent matching C; gray tiles remain assembly-backed. Each tile
-represents one function. The right panel enlarges the same confirmed overlays
-shown on the left; it does not add functions to the total.
-
-The percentages cover the currently mapped inventory, not the whole game or
-estimated remaining effort. Groups reflect confirmed modules; behavioral
-subcategory counts have not yet been audited.
+The December 17, 2026 treemap weights each tile by its original four-byte
+instruction slots. Green marks matched routines and gray marks retained assembly
+ranges. The right panel enlarges the same five overlays shown on the left.
 
 ## Verified target
 
@@ -65,7 +66,7 @@ and copyrighted material belong to their respective owners.
 - `config/` — splat configuration, symbols, relocations and overlay metadata.
 - `docs/` — measured disc/layout findings, decisions and contributor workflow.
 - `asm/` — generated disassembly and retained handwritten assembly.
-- `src/` — matching C, eventually organized by recovered translation unit.
+- `src/` — matching routine sources for the boot executable and overlays.
 - `include/` — shared types, symbols and function declarations.
 - `tools_src/` — original project tooling; MIT licensed separately.
 - `tools/` — downloaded compilers and analysis tools; never committed.
@@ -100,24 +101,23 @@ Matching C builds additionally expect the PsyQ 4.5 compiler beneath
 `tools/psyq45/BIN` and `maspsx.py` at `tools/maspsx/maspsx.py`. These
 third-party tools remain local and are ignored by Git.
 
-Once the local tools are installed, verify the resident executable with:
+The resident build also needs a local GNU 2.7 MIPS assembler for routines that
+use its object format and scheduling. Pass its path with `--gas27-as` or set
+`WE3_GAS27_AS`. Once the local tools are installed, verify the resident executable
+from PowerShell.
 
 ```powershell
-.venv\Scripts\python.exe tools_src\build.py
+.venv\Scripts\python.exe tools_src\build.py --gas27-as C:\path\to\gas-2.7\as.exe
 ```
 
 The extractor expects a local ZIP containing a dump made from your legally
 obtained disc. The ZIP is not included. It validates the retail executable hash
 and writes the boot executable plus suspected code modules beneath `extracted/`.
 
-The splat configuration is an evidence-backed initial split. `build.py`
-compiles matching C under `src/resident/` through the same verified compiler
-pipeline as the overlays and retains assembly for the remaining functions.
-It links the image and requires the exact retail SHA-1. Both the C-substituted
-build and the `--assembly-only` baseline produce all 882,688 reference bytes.
-The resident builder currently rejects generated C rodata; switch-table
-placement must be implemented and independently verified before accepting a
-resident function that needs it.
+`build.py` compiles the sources in `src/resident/`, places owned jump tables at
+their original addresses, and preserves the four original assembly ranges. The
+C-substituted build and the `--assembly-only` baseline both produce the
+882,688-byte reference image and verify its retail SHA-1.
 
 The five runtime overlays with confirmed live addresses can be verified in one
 command:

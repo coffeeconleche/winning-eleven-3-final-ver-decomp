@@ -5416,6 +5416,22 @@ may still be on their first target; there is no global batch barrier.
    preserved. Archive managed worktrees through the app when cleanup is requested;
    do not delete a checkout containing the only copy of unfinished research.
 
+### Final-source evidence and whitespace checks
+
+An unstaged `git diff --check` does not inspect an untracked C candidate.
+Stage only the owned source and justified map entries, run
+`git diff --cached --check`, then freeze that exact source for the final proof
+and handoff. Any later source cleanup needs a new source hash and verification;
+do not hand off proof for an earlier draft.
+
+When an empty assembly expression has several operands, measure individual
+channels and output-to-input simplifications as well as whole-statement
+removal. Recheck retained aids after cumulative simplification: two changes
+can cancel or make a previously necessary aid redundant. Preserve failed
+logs and previous literal recipes under distinct names or content hashes.
+Successful byte matching and justified matching aids are separate checks;
+neither establishes a portable API or the original gameplay meaning.
+
 ## Short prompts to start the workers
 
 Provide this document's contents, or its accessible absolute path, together
